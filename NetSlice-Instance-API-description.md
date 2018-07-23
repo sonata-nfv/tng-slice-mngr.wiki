@@ -52,12 +52,6 @@ The following command allows you to terminate/delete the Network Slice instantia
 
 The response to this command should be empty with a status code equal to 204.
 
-**ATTENTION!!**
-The value given to the "_terminateTime_" parameter can have **TWO OPTIONS**:
-1. To define a future date&time whe to terminate the instance, use the following data format **2019-04-11T10:55:30.560Z**.
-
-     _curl -i -H "Content-Type:application/json" -X POST -d '{"terminateTime": "2019-04-11T10:55:30.560Z"}' http://{base_url}:5998/api/nsilcm/v1/nsi/deb3a1fc-2493-4d76-a65d-9ac129a213fb/terminate_
-
-2. To terminate the instance instantly, simply give a value of **0**.
+To terminate the instance instantly, simply give a value of **0**.
 
     _curl -i -H "Content-Type:application/json" -X POST -d '{"terminateTime": "0"}' http://{base_url}:5998/api/nsilcm/v1/nsi/deb3a1fc-2493-4d76-a65d-9ac129a213fb/terminate_
