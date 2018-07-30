@@ -6,7 +6,7 @@ The Slice Manager has two objects to deal with. On one hand, there is the Networ
 
 ## About the Network Slice Manager...
 
-Please reffer to the [Architecture and Internal Processes](https://github.com/rvilalta/tng-slice-mngr/wiki/Architecture-and-Internal-Processes) page for further informationa bout this component
+Please reffer to the [Architecture and Internal Processes](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Architecture-and-Internal-Processes) page for further informationa bout this component
 
 ## APIs information
 To understand better how this component work, check the different API options for each one of the two objects:
