@@ -19,4 +19,4 @@ This component allows you to work with an emulator of the SP (no SP is necessary
 
 ## Using the Network Slice Manager
 
-Go to the "[How to use this component](https://github.com/rvilalta/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
+Go to the "[How to use this component](https://github.com/sonata-nfv/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
