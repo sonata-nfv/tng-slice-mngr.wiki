@@ -10,8 +10,8 @@ Please reffer to the [Architecture and Internal Processes](https://github.com/rv
 
 ## APIs information
 To understand better how this component work, check the different API options for each one of the two objects:
-* [NetSlice Template API](https://github.com/rvilalta/tng-slice-mngr/wiki/NetSlice-Template-API-description)
-* [NetSlice Instance API](https://github.com/rvilalta/tng-slice-mngr/wiki/NetSlice-Instance-API-description)
+* [NetSlice Template API](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Template-API-description)
+* [NetSlice Instance API](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Template-API-description)
 
 ## Component Usage Modes
 
