@@ -1,38 +1,41 @@
 ## Create a new Network Slice Template
 The following command allows you to create a Network SLice Template and define which Network Services will compose it by using their uuids.
 
-      curl -i -H "Content-Type:application/json" -X POST -d'{"nstName":"_NSTName_", "nstVersion":"_versionNum_", "author":"_designerName_", "nstNsdIds":[{"nstNsdId":"_NSuuid_"},{"nstNsdId":"_NSuuid_"}]}' http://{base_url}:5998/api/nst/v1/descriptors
+      curl -i -H "Content-Type: application/json" -X POST -d'{"name":"tango_NST", "version":"X.Y", "author":"5gtango", "vendor":"5gTango", "nstNsdIds":[{"nsdID": "<NetServID>","slaID": "<slaID>"},{"nsdID": "<NetServID>","slaID": "<slaID>"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
 
 The following json structure shows the response of the previous curl command and what this module (tng-slice-mngr) returns to the portal with a status code equal to 201.
 
 **EXAMPLE**
 
-    curl -i -H "Content-Type:application/json" -X POST -d'{"nstName":"tango_NST", "nstVersion":"1.0", "author":"5gTango", "nstNsdIds":[{"nstNsdId":"6a01afdc-9d42-4bc9-866c-a8a3868fdf5e"}]}' http://{base_url}:5998/api/nst/v1/descriptors
+    curl -i -H "Content-Type: application/json" -X POST -d'{"name":"Example_NST", "version":"1.0", "author":"Pol Alemany, CTTC", "vendor":"eu.5gTango", "nstNsdIds":[{"nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335","slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
 
       {
-       "created_at": "2018-07-19T12:40:41.419+00:00",
-       "md5": "42510e3a015bd1468b85987763566376",
-       "nstd": {
-          "author": "Pol Alemany, CTTC",
-          "name": "NST_Example_MYNS",
+        "created_at": "2018-09-07T10:34:54.944+00:00",
+        "md5": "eb948fc629941a1f68ea30eab763f97d",
+        "nstd": {
+          "NSI_list_ref": [],
+          "author": "To_delete",
+          "name": "To_delete",
           "notificationTypes": "",
           "nstNsdIds": [
-               "2abe20a7-6751-436a-bd8d-8206589e2e7a"
+            {
+              "nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335",
+              "slaID": null
+            }
           ],
           "onboardingState": "ENABLED",
           "operationalState": "ENABLED",
-          "referencedNSIs": [],
-          "usageState": "IN_USE",
+          "usageState": "NOT_IN_USE",
           "userDefinedData": "",
-          "vendor": "5gTango",
-          "version": "1.0"
-      },
-     "signature": null,
-     "status": "active",
-     "updated_at": "2018-07-19T12:43:06.691+00:00",
-     "username": null,
-     "uuid": "66a1c857-76d7-48db-98a1-6674b531b010"
-     }
+          "vendor": "tango",
+          "version": "0.1"
+       },
+       "signature": null,
+       "status": "active",
+       "updated_at": "2018-09-07T10:34:54.944+00:00",
+       "username": null,
+       "uuid": "951142b9-b1e8-4391-a03a-44ff597e9cfb"
+      }
 
 
 ## Request the information of all Network Slice Templates:
