@@ -7,20 +7,20 @@ The following json structure shows the response of the previous curl command and
 
 **EXAMPLE**
 
-    curl -i -H "Content-Type: application/json" -X POST -d'{"name":"Example_NST", "version":"1.0", "author":"Pol Alemany, CTTC", "vendor":"eu.5gTango", "nstNsdIds":[{"nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335","slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
+    curl -i -H "Content-Type: application/json" -X POST -d'{"name":"Example_NST", "version":"1.0", "author":"5GTango", "vendor":"eu.5gTango", "nstNsdIds":[{"nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335","slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
 
       {
         "created_at": "2018-09-07T10:34:54.944+00:00",
         "md5": "eb948fc629941a1f68ea30eab763f97d",
         "nstd": {
           "NSI_list_ref": [],
-          "author": "To_delete",
-          "name": "To_delete",
+          "author": "5GTango",
+          "name": "Example_NST",
           "notificationTypes": "",
           "nstNsdIds": [
             {
               "nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335",
-              "slaID": null
+              "slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"
             }
           ],
           "onboardingState": "ENABLED",
