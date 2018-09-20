@@ -1,13 +1,13 @@
 ## Create a new Network Slice Template
 The following command allows you to create a Network SLice Template and define which Network Services will compose it by using their uuids.
 
-      curl -i -H "Content-Type: application/json" -X POST -d'{"name":"tango_NST", "version":"X.Y", "author":"5gtango", "vendor":"5gTango", "nstNsdIds":[{"nsdID": "<NetServID>","slaID": "<slaID>"},{"nsdID": "<NetServID>","slaID": "<slaID>"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
+      curl -i -H "Content-Type: application/json" -X POST -d'{"name":"tango_NST", "version":"X.Y", "author":"5gtango", "vendor":"5gTango", "sliceServices":[{"servname":"<service_name>","nsdID": "<NetServID>","slaID": "<slaID>"},{"nsdID": "<NetServID>","slaID": "<slaID>"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
 
 The following json structure shows the response of the previous curl command and what this module (tng-slice-mngr) returns to the portal with a status code equal to 201.
 
 **EXAMPLE**
 
-    curl -i -H "Content-Type: application/json" -X POST -d'{"name":"Example_NST", "version":"1.0", "author":"5GTango", "vendor":"eu.5gTango", "nstNsdIds":[{"nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335","slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
+    curl -i -H "Content-Type: application/json" -X POST -d'{"name":"Example_NST", "version":"1.0", "author":"5GTango", "vendor":"eu.5gTango", "sliceServices":[{"servname":"squid-haProxy","nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335","slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"}]}' http://pre-int-sp-ath.5gtango.eu:5998/api/nst/v1/descriptors
 
       {
         "created_at": "2018-09-07T10:34:54.944+00:00",
@@ -17,9 +17,10 @@ The following json structure shows the response of the previous curl command and
           "author": "5GTango",
           "name": "Example_NST",
           "notificationTypes": "",
-          "nstNsdIds": [
+          "sliceServices": [
             {
               "nsdID": "ae27790d-640f-4b8e-bdf4-04be24cb5335",
+              "servname": "squid-haProxy",
               "slaID": "d8e6c985-1f5f-41f8-85d0-a402f51314cb"
             }
           ],
