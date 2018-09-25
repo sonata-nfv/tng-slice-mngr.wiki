@@ -16,10 +16,15 @@ The following json structure shows the response of the previous curl command and
       "instantiateTime": "2018-07-16T14:01:31.447547",
       "name": "NSI_16072019_1600",
       "netServInstance_Uuid": [
-        "e1547f09-e954-4299-bd62-138045566872"
+        {
+          "servId": "4c7d854f-a0a1-451a-b31d-8447b4fd4fbc",
+          "servInstanceId": "e1547f09-e954-4299-bd62-138045566872",
+          "servName": "ns-squid-haproxy",
+          "workingStatus": "INSTANTIATED"
+        }
       ],
       "nsiState": "INSTANTIATED",
-      "nstId": "a7633ab5-bf8e-46af-a12d-4407479df863",
+      "nstId": "26c540a8-1e70-4242-beef-5e77dfa05a41",
       "nstName": "Example_NST",
       "nstVersion": "1.0",
       "sapInfo": "",
