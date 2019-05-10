@@ -2,11 +2,17 @@
 
 Here we document the Network Slice Manager module belonging to SONATA (by 5GTango), both in terms of its internal design and usage.
 
-The Slice Manager has two objects to deal with. On one hand, there is the Network Slice Template and on the other hand, the network Slice Instantiation. The first component defines a set of services that might be deployed into a part of the network later on by using an instantiation of that template through a Network Slice Instantiation object.
+The Slice Manager has two objects to deal with; firstly, the Network Slice Template descriptor(NSTd) which defines a set of networks services (subnets) to be instantiated over a network. Secondly, the Network Slice Instantiation record (NSIr) which is the object to manage the information of the deployed network services and its is based on a NSTd.
 
 ## About the Network Slice Manager...
+This component is part of the SONATA Service Platform as the following figure shows:
 
-Please reffer to the [Architecture and Internal Processes](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Architecture-and-Internal-Processes) page for further informationa bout this component
+
+
+### Intra-communication with the other SONATA modules
+This component is an internal module of SONATA, in order to offer its features goes through the central SONATA module, the Gatekeeper. To understand how the communication between this two components work when a network slice is instantiated, please reffer to the "[Asynchronous Communication with the GTK](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Asynchronization-communication-with-the-Gatekeeper-(GTK))" page.
+
+Regarding the architecture of the Network Slice manager, please reffe to to the [Architecture and Internal Processes](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Architecture-and-Internal-Processes) page for further information about this component.
 
 ## APIs information
 To understand better how this component work, check the different API options for each one of the two objects:
@@ -20,6 +26,3 @@ This component allows you to work with an emulator of the SP (no SP is necessary
 ## Using the Network Slice Manager
 
 Go to the "[How to use this component](https://github.com/sonata-nfv/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
-
-## Intra-communication with the other SONATA modules
-This component is an internal module of SONATA, in order to offer its features goes through the central SONATA module, the Gatekeeper. To understand how the communication between this two components work when a network slice is instantiated, please reffer to the "[Asynchronous Communication with the GTK](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Asynchronization-communication-with-the-Gatekeeper-(GTK))" page.
