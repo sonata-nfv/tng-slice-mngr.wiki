@@ -6,7 +6,7 @@ This page tries to describe with more details the instantiation procedure by che
 * WIM Enforcement
 * Network Slice notification
 
-[Instantiation procedure]
+[Instantiation procedure](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/slice_instantiation.png)
 
 ### Network Slice Request
 
