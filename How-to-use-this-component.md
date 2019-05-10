@@ -3,7 +3,7 @@ This page describes the processes to create, get and remove a Network Slice Temp
 **AUTHOR'S NOTE**
 *Pay attention to the uuids of the json_responses presented and the curls done right after to see the realtionship between all the objects created.
 
-* **Step 0: Define your NST**
+### **Step 0: Define your NST**
 Using any JSON IDE, write your Network Slice Template descriptor; fill in the NST information, add the Network Services information (check the services are uploaded in your SP) to be used and finally, define the VLDs to link the previous NSs among them. Check the following json example:
 
       {
@@ -98,19 +98,21 @@ Using any JSON IDE, write your Network Slice Template descriptor; fill in the NS
 Before writing your NST, be sure to udnerstand how the vld make reference to the different Network Services composing the NST.
 
 
-* **Step 1: Create and ask for a Network Slice Template**
+### **Step 1: Create and ask for a Network Slice Template**
 Once the NST is ready, let's create a NetSlice Template by simply using the following command. **IMPORTANT** The parameter "<json_with_nst_information>", has to be substituted with your json (as string format):
 
       curl -i -H "Content-Type: application/json" -X POST http://{SP_IP@}:5998/api/nst/v1/descriptors -d '<json_with_nst_information>'
 
 To check if the previous NST has been created, use one of the following commands:
-1. To GET ALL existing NSTs
+* To GET ALL existing NSTs
+
       curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nst/v1/descriptors
 
-1. To GET a SINGLE NST
+* To GET a SINGLE NST
+
       curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nst/v1/descriptors/<nstId>
 
-* **Step 2: Check the NST is created and create a NSI**
+### **Step 2: Check the NST is created and create a NSI**
 To create a NSI based on the previous NST, use the following command:
 
       http {SP_IP@}:32002/api/v3/requests nst_id=<nst_uuid> name="<nsi_name>" request_type=CREATE_SLICE description="<nsi_description>"
@@ -120,26 +122,29 @@ For example, if the uuid of the created NST woudl be e7ccef1b-a4eb-4437-9aad-317
 
 **IMPORTANT**: The time to deploy a slice depends on the deployment time of all the Network Services Composing that Network Slice. To check the deployemnt process, please read the next step.
 
-* **Step 3: Check if the NSI is deployed or not**
+### **Step 3: Check if the NSI is deployed or not**
 To check if the previous NSI has been created, use one of the following commands:
-1. To GET ALL existing NSIs
+* To GET ALL existing NSIs
+
       curl -i -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nsilcm/v1/nsi
 
-1. To GET a SINGLE NSI
+* To GET a SINGLE NSI
+
       curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nsilcm/v1/nsi/<nsiId>
 
-* **Step 4: Terminate a Network Slice Instantiation**
+### **Step 4: Terminate a Network Slice Instantiation**
 Similar to the command to instantiate, to terminate a NSI, simply look for its uuid value and use the following command:
 
       http {SP_IP@}:32002/api/v3/requests instance_uuid=<nsi_uuid> request_type=TERMINATE_SLICE
 
 Use step 3 commands to check its status becomes "TERMINATED".
 
-* **Step 5: Remove NSI object from the database**
+### **Step 5: Remove NSI object from the database**
 In case a NSI has to be compeltely removed, use this command:
 
       curl -X DELETE http://{SP_IP@}:5998/api/nsilcm/v1/nsi/<nsiId>
 
-* **Step 6: Remove a NST object from the database**
+### **Step 6: Remove a NST object from the database**
 To fully remove a NST object, use the following command:
+
       curl -X DELETE http://{SP_IP@}:5998/api/nst/v1/descriptors/<nst_uuid>
