@@ -1,2 +1,7 @@
-One of the main objectives of a Network Slice manager is to offer to the final user better services by creating a more complete and stronger service (Network Slice) deployment throught a composition of individual NSs (similar to what is done with the VNF within a NS). To compose the network slice it is necessary to link and allow traffic between the Virtual Machines (VMs) hosting each one of the NSs. This links are defined in the NSTd as "slice-vld" and they follow the same concept of the VLDs within a NSD. Each "slice-vld" within the NSTd defines a network were all the necessary NSs (and so their VNFs) might be connected. When deploying a networ5k slice, all the "slice-vld" become the internal networks of a Virtualized Infrastructure Manager (VIM).
-If the previously presented NSTd [@Figure:NSTd_3services] is deployed, the result would the creation of the network slice presented in figure [@Figure:composed_slice]. This Network Slice is composed by 3 network Services and 3 different virtual links (VIM networks) called; mgmt, data_west and data_east.
+Originally, the concept of network Slice is basically a set of Netowrk Services (NSs) as the following figure shows:
+
+[Basic Network Slice]
+
+But as the concept evolved, the idea was to allow the multiple NSs to be connected among them in order to offer to the final user better services by creating a more complete and stronger service (Network Slice) deployment throught a composition of individual Network Services (NSs), similar to what it can be done within the NS with the Virtual network Functions that contains.
+
+[Composed Network Slice]
