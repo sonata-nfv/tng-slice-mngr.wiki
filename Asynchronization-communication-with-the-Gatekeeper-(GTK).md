@@ -1,4 +1,4 @@
-The following page describe with a simple network Slice instantiation how the tng-slice-mngr and the tng-gtk-sp communicate between them in order to not block the whole SONATA. For a mroe detailed information on how a Network Slcie is instantiated, please check the following [link]().
+The following page describes with a simple network Slice instantiation how the tng-slice-mngr and the tng-gtk-sp communicate between them in order to not block the whole SONATA. For a mroe detailed information on how a Network Slcie is instantiated, please check the following [link]().
 
 ## How does the Network Slice manager know which Network Service has to update?
 To keep control of which one of the multiple services belonging to the diferent network slices there might exist, the Network Slice manager uses the "request ID" as a reference.
@@ -55,7 +55,8 @@ For each Network Service request, the slice-mngr takes the "id" value and keeps 
       ...
 
 When the Gk has an update regarding one request, calls the slice-mngr throught an itnernalt enpodint with the latest information of that request. The slice-mngr will look for the slice containning the service associated to the received request_id and it updates the corresponding service instantiation information. So, if the received information is because a request is done 8its status is READY):
-{
+
+     {
        'callback': '',
        'created_at': '2018-09-25T12:56:26.754Z',
        'service': {
@@ -110,7 +111,7 @@ When the whole network slice has all its service in either INSTANTIATED or ERROR
 2. Slice-mngr gets the correct NetSlice instantiation from repositories and updates the specific service data.
 3. Checks if all services are READY/ERROR, if true updates the NetSlice Instantiation general status to READY/ERROR.
 4. Sends to repositories the updated NetSlice instantiation object
-5. Returns 201 to GK.
+5. Calls back the GTK to inform a slice is done so, the GTK might close the request object.
 
 
 
