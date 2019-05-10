@@ -36,5 +36,8 @@ OSS is the entity that usually triggers the Network Slice instantiation, althoug
 
 ![NetSlice Instantiation Creation](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/NSI_creation.JPG)
 
+For further detailed information abou this last procedure, please clock on this [link](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Slice-Instantiation-(Detailed-description).
+
+
 #### References
 [1] ETSI European Telecommunications Standards Institute. ETSI GS NFV-SOL003. Website,July 2017.
