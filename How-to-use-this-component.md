@@ -1,106 +1,145 @@
-This page describes the process you have to follow to create a Network Slice Template and its related Network Slice Instances.
+This page describes the processes to create, get and remove a Network Slice Template (NST) and also to create/instantiate, get, terminate and delete a Network Slice Instance (NSI) based on the previous NST.
 
-Either if you use the "Real" or the "Emulation" mode, the process is the same. The only difference between modes is on _Step 0: Check there are available services_; if you use the "Real" mode, you must have a service available in the Sonata SP. Otherwise ("Emulation" mode), simply generate one or a set of fake uuids (search "uuid generator" in a web search) to use on the Template creation process.
+**AUTHOR'S NOTE**
+*Pay attention to the uuids of the json_responses presented and the curls done right after to see the realtionship between all the objects created.
 
-When you read the following procedure, pelase pay attention to the uuids of the json_responses presented and the curls done right after to see the realtionship between all the objects created.
+* **Step 0: Define your NST**
+Using any JSON IDE, write your Network Slice Template descriptor; fill in the NST information, add the Network Services information (check the services are uploaded in your SP) to be used and finally, define the VLDs to link the previous NSs among them. Check the following json example:
 
-* **Step 0: Check there are available services**
-The first step to do is to have a service ready to be deployed with its uuid ("Real" mode) or a fake uuid ("Emulation" mode) to create a template with at least one Network Service. To make it easy, the slice manager has the option to check the services available in the Sonata SP. **NOTE:** This feature will be deleted in the future as this command doesn't belong to this component, but for current development is useful as the response format makes easy to read the basic information of a service for the next step.
+      {
+       "name": "NST_3_Example1",
+       "description": "This is the description of a NST.",
+       "version": "3.0",
+       "author": "CTTC",
+       "vendor": "5GTango",
+       "SNSSAI_identifier": {
+         "slice-service-type": "eMBB"
+       },
+       "onboardingState": "ENABLED",
+       "operationalState": "ENABLED",
+       "usageState": "NOT_IN_USE",
+       "5qi_value": 3,
+       "slice_ns_subnets": [
+         {
+           "id": "Service_subnet_1",
+           "nsd-name": "ns-2-vnf-2-vdu",
+           "nsd-vendor": "eu.5gtango",
+           "nsd-version": "0.1",
+           "sla-name": "None",
+           "sla-ref": "None",
+           "is-shared": false
+         },
+         {
+           "id": "Service_subnet_2",
+           "nsd-name": "ns-2-vnf-2-vdu",
+           "nsd-vendor": "eu.5gtango",
+           "nsd-version": "0.1",
+           "sla-name": "None",
+           "sla-ref": "None",
+           "is-shared": true
+         },
+         {
+           "id": "Service_subnet_3",
+           "nsd-name": "ns-2-vnf-2-vdu",
+           "nsd-vendor": "eu.5gtango",
+           "nsd-version": "0.1",
+           "sla-name": "None",
+           "sla-ref": "None",
+           "is-shared": false
+         }
+       ],
+       "slice_vld": [
+         {
+           "id": "mgmt",
+           "name": "mgmt",
+           "mgmt-network": true,
+           "type": "E-LAN",
+           "nsd-connection-point-ref": [
+             {
+               "subnet-ref": "Service_subnet_1",
+               "nsd-cp-ref": "mgmt"
+             },
+             {
+               "subnet-ref": "Service_subnet_2",
+               "nsd-cp-ref": "mgmt"
+             },
+             {
+               "subnet-ref": "Service_subnet_3",
+               "nsd-cp-ref": "mgmt"
+             }
+           ]
+         },
+         {
+           "id": "slice_input",
+           "name": "slice_input",
+           "type": "E-LAN",
+           "nsd-connection-point-ref": [
+             {
+               "subnet-ref": "Service_subnet_1",
+               "nsd-cp-ref": "input"
+             }
+           ]
+         },
+         {
+           "id": "slice_output",
+           "name": "slice_output",
+           "mgmt-network": true,
+           "type": "E-LAN",
+           "nsd-connection-point-ref": [
+             {
+               "subnet-ref": "Service_subnet_3",
+               "nsd-cp-ref": "output"
+             }
+           ]
+         }
+       ]
+      }
 
-Further information:
+Before writing your NST, be sure to udnerstand how the vld make reference to the different Network Services composing the NST.
 
-* **Step 1: Create a Network Slice Template**
-Now that we have a service or a fake uuid, let's create a NetSlice Template, simply use the following command...
 
-      Request: curl -i -H "Content-Type: application/json" -X POST -d'{"name":"NST_Example_1", "version":"1.0", "author":"Author name, Company", "vendor":"5gTango", "nstNsdIds":[{"NsdId":"1efe07ab-7ada-42b0-bec0-a5bb1ab091fc"}]}' http://<base_address>:5998/api/nst/v1/descriptors
+* **Step 1: Create and ask for a Network Slice Template**
+Once the NST is ready, let's create a NetSlice Template by simply using the following command. **IMPORTANT** The parameter "<json_with_nst_information>", has to be substituted with your json (as string format):
 
-      Response example:
+      curl -i -H "Content-Type: application/json" -X POST http://{SP_IP@}:5998/api/nst/v1/descriptors -d '<json_with_nst_information>'
 
-      [
-       {
-        "created_at": "2018-07-26T07:24:59.561+00:00",
-        "md5": "bf62b1db3d0fdcdcc3f79692f990ebdf",
-        "nstd": {
-          "NSI_list_ref": [],
-          "author": "Pol Alemany, CTTC",
-          "name": "NST_squi_haproxy_example_1",
-          "notificationTypes": "",
-          "nstNsdIds": [
-            "1efe07ab-7ada-42b0-bec0-a5bb1ab091fc"
-          ],
-          "onboardingState": "ENABLED",
-          "operationalState": "ENABLED",
-          "usageState": "IN_USE",
-          "userDefinedData": "",
-          "vendor": "5gTango",
-          "version": "1.0"
-        },
-        "signature": null,
-        "status": "active",
-        "updated_at": "2018-07-26T07:40:23.980+00:00",
-        "username": null,
-        "uuid": "794a7cac-9de9-4ad6-a560-2f47ab0142e9"
-       }
-      ]
+To check if the previous NST has been created, use one of the following commands:
+1. To GET ALL existing NSTs
+      curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nst/v1/descriptors
 
-* **Step 2: Create a Network Slice Instantiation**
+1. To GET a SINGLE NST
+      curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nst/v1/descriptors/<nstId>
 
-      Request: curl -i -H "Content-Type: application/json" -X POST -d'{"name": "NSI_Example_1", "description": "NSI_descriptor", "nstId": "794a7cac-9de9-4ad6-a560-2f47ab0142e9"}' http://<base_address>:5998/api/nsilcm/v1/nsi
+* **Step 2: Check the NST is created and create a NSI**
+To create a NSI based on the previous NST, use the following command:
 
-      Response example:
+      http {SP_IP@}:32002/api/v3/requests nst_id=<nst_uuid> name="<nsi_name>" request_type=CREATE_SLICE description="<nsi_description>"
 
-      [
-       {
-        "created_at": "2018-07-26T07:33:24.138+00:00",
-        "description": "NSI_descriptor",
-        "flavorId": "",
-        "instantiateTime": "2018-07-26T07:25:41.079735",
-        "name": "NSI_Example_1",
-        "netServInstance_Uuid": [
-          "e7ccef1b-a4eb-4437-9aad-3170eeebf43f"
-        ],
-        "nsiState": "INSTANTIATED",
-        "nstId": "794a7cac-9de9-4ad6-a560-2f47ab0142e9",
-        "nstName": "NST_squi_haproxy_example_1",
-        "nstVersion": "1.0",
-        "sapInfo": "",
-        "scaleTime": "",
-        "terminateTime": "2018-07-26T07:32:23.854086",
-        "updateTime": "",
-        "updated_at": "2018-07-26T07:33:24.138+00:00",
-        "uuid": "fe752414-c3a9-4cb7-b9bb-241696ec9f3c",
-        "vendor": "5gTango"
-       }
-      ]
+For example, if the uuid of the created NST woudl be e7ccef1b-a4eb-4437-9aad-3170eeebf43f, the command to use would be:
+      http {SP_IP@}:32002/api/v3/requests nst_id=e7ccef1b-a4eb-4437-9aad-3170eeebf43f name="NST_1" request_type=CREATE_SLICE description="This is a description"
 
-* **Step 3: Terminate a Network Slice Instantiation**
+**IMPORTANT**: The time to deploy a slice depends on the deployment time of all the Network Services Composing that Network Slice. To check the deployemnt process, please read the next step.
 
-      Request: curl -i -H "Content-Type: application/json" -X POST -d '{"terminateTime": "0"}' http://<base_address>:5998/api/nsilcm/v1/nsi/fe752414-c3a9-4cb7-b9bb-241696ec9f3c/terminate
+* **Step 3: Check if the NSI is deployed or not**
+To check if the previous NSI has been created, use one of the following commands:
+1. To GET ALL existing NSIs
+      curl -i -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nsilcm/v1/nsi
 
-      Response example:
+1. To GET a SINGLE NSI
+      curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://{SP_IP@}:5998/api/nsilcm/v1/nsi/<nsiId>
 
-      [
-       {
-        "created_at": "2018-07-26T07:33:24.138+00:00",
-        "description": "NSI_descriptor",
-        "flavorId": "",
-        "instantiateTime": "2018-07-26T07:25:41.079735",
-        "name": "NSI_Example_1",
-        "netServInstance_Uuid": [
-          "e7ccef1b-a4eb-4437-9aad-3170eeebf43f"
-        ],
-        "nsiState": "TERMINATED",
-        "nstId": "794a7cac-9de9-4ad6-a560-2f47ab0142e9",
-        "nstName": "NST_squi_haproxy_example_1",
-        "nstVersion": "1.0",
-        "sapInfo": "",
-        "scaleTime": "",
-        "terminateTime": "2018-07-26T07:32:23.854086",
-        "updateTime": "",
-        "updated_at": "2018-07-26T07:33:24.138+00:00",
-        "uuid": "fe752414-c3a9-4cb7-b9bb-241696ec9f3c",
-        "vendor": "5gTango"
-       }
-      ]
+* **Step 4: Terminate a Network Slice Instantiation**
+Similar to the command to instantiate, to terminate a NSI, simply look for its uuid value and use the following command:
 
-**NOTE:** In a future release, it will be possible to define a date & time when to terminate a slice instead. But for the current release, the termination is done whent he request is sent that's why the value is "0".
+      http {SP_IP@}:32002/api/v3/requests instance_uuid=<nsi_uuid> request_type=TERMINATE_SLICE
+
+Use step 3 commands to check its status becomes "TERMINATED".
+
+* **Step 5: Remove NSI object from the database**
+In case a NSI has to be compeltely removed, use this command:
+
+      curl -X DELETE http://{SP_IP@}:5998/api/nsilcm/v1/nsi/<nsiId>
+
+* **Step 6: Remove a NST object from the database**
+To fully remove a NST object, use the following command:
+      curl -X DELETE http://{SP_IP@}:5998/api/nst/v1/descriptors/<nst_uuid>
