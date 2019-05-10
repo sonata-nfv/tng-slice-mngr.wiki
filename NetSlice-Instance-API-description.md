@@ -223,6 +223,6 @@ The *current command* is the following:
 The response has to return a HTTP.value of 204 and the payload is empty.
 
 
-*AUTHOR'S NOTE*
+**AUTHOR'S NOTE**
 
 In the old command had a value called terminateTime that should allow to define when the user want to terminate a NSI (either instnatly "terminateTime": "0", or at a specific moment "terminateTime":"2025-07-11T10:55:30.560Z"). Currently it predefined to terminate always at the same moment when the request is done.
