@@ -9,7 +9,7 @@ _{"name":"NST_3_Example1","description":"This is the description of a NST.","ver
 
 **RESPONSE EXAMPLE**
 
-The response of this command has a HTTP.value of 201 and the payload contains the created NST ovject:
+The response of this command has a HTTP.value of 201 and the payload contains the created NST object:
 
     {
      "created_at": "2019-05-08T08:58:41.193+00:00",
