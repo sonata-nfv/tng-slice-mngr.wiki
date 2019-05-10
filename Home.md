@@ -7,7 +7,7 @@ The Slice Manager has two objects to deal with; firstly, the Network Slice Templ
 ## The Network Slice Manager...
 
 ... has mainly two features:
-* Network Services Composition: to hability to link multiple network service among them in order to compose a more complete and isolated network service to the final user.
+* [Network Services Composition](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Service-Composition): to hability to link multiple network service among them in order to compose a more complete and isolated network service to the final user.
 * Network Service Sharing: it allows to share a Network Service deployment among multiple network Slices in order to reuse them and so, be resource efficient.
 
 ... is part of the SONATA Service Platform as the following figure shows:
