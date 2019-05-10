@@ -11,6 +11,7 @@ The Slice Manager has two objects to deal with; firstly, the Network Slice Templ
 * [Network Service Sharing](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Servie-Sharing): it allows to share a Network Service deployment among multiple network Slices in order to reuse them and so, be resource efficient.
 
 ... is part of the SONATA Service Platform as the following figure shows:
+
 ![SONATA SP Architecture](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/SP_architecture.png)
 
 ### Intra-communication with the other SONATA modules
