@@ -7,26 +7,7 @@ When you read the following procedure, pelase pay attention to the uuids of the 
 * **Step 0: Check there are available services**
 The first step to do is to have a service ready to be deployed with its uuid ("Real" mode) or a fake uuid ("Emulation" mode) to create a template with at least one Network Service. To make it easy, the slice manager has the option to check the services available in the Sonata SP. **NOTE:** This feature will be deleted in the future as this command doesn't belong to this component, but for current development is useful as the response format makes easy to read the basic information of a service for the next step.
 
-      Request: curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://<base_address>:5998/api/services
-
-      Response example:
-
-      [
-       {
-        "author": "Luis Hens",
-        "created": "2018-07-26T07:22:32.544+00:00",
-        "description": "Ns for year 1 demo",
-        "md5": "33a14ed604730da71d918790a4b4ea7c",
-        "name": "NS-squid-haproxy",
-        "status": "active",
-        "updated": "2018-07-26T07:22:32.544+00:00",
-        "uuid": "1efe07ab-7ada-42b0-bec0-a5bb1ab091fc",
-        "vendor": "eu.5gtango",
-        "version": "0.1"
-       }
-      ]
-
-Please for further and more precise information about services queries, go to this page: [Services](https://github.com/sonata-nfv/tng-gtk-sp/wiki/Service-records-queries)
+Further information:
 
 * **Step 1: Create a Network Slice Template**
 Now that we have a service or a fake uuid, let's create a NetSlice Template, simply use the following command...
