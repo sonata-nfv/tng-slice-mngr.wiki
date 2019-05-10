@@ -1,4 +1,4 @@
-The following page describes with a simple network Slice instantiation. By describing the communication between tng-slice-mngr and tng-gtk-sp in order to not block the whole SONATA. For a mroe detailed information on how a Network Slcie is instantiated, please check the following [link]().
+The following page describes with a simple network Slice instantiation. By describing the communication between tng-slice-mngr and tng-gtk-sp in order to not block the whole SONATA. For a mroe detailed information on how a Network Slcie is instantiated, please check the [Detaile NSI Instantiation Flow](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Detailed-Network-Slice-Instantiation-Flow) link.
 
 ## How does the Network Slice manager know which Network Service has to update?
 To keep control of which one of the multiple services belonging to the diferent network slices there might exist, the Network Slice manager uses the "request ID" as a reference.
