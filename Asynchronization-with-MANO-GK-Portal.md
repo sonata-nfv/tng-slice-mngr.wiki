@@ -1,9 +1,30 @@
 # POST Events Design
 
 ## Basic idea...
-To keep control of the service_requests and to which slice_instantiations do they belong, the idea is to use the request ID as a link. So, when a service instantiation is doneand the GK responses the following:
+To keep control of the service_requests and to which slice_instantiations do they belong, the idea is to use the request ID as a reference. So, when a service instantiation is done and the GK responses the following json:
 
-_{'callback': '', 'created_at': '2018-09-25T12:56:26.754Z', 'service': {'uuid': '4c7d854f-a0a1-451a-b31d-8447b4fd4fbc', 'version': '0.2', 'name': 'ns-squid-haproxy', 'vendor': 'eu.5gtango'}, 'id': '275cc82e-ca8d-4b6e-95cb-02bc9555b195', 'ingresses': '[]', 'status': 'NEW', 'egresses': '[]', 'request_type': 'CREATE_SERVICE', 'name': 'NSI_Example_MYNS_1-squid-haProxy-1', 'updated_at': '2018-09-25T12:56:26.754Z', 'customer_uuid': None, 'error': None, 'instance_uuid': None, 'blacklist': '[]', 'sla_id': None}_
+     {
+       'callback': '',
+       'created_at': '2018-09-25T12:56:26.754Z',
+       'service': {
+            'uuid': '4c7d854f-a0a1-451a-b31d-8447b4fd4fbc',
+            'version': '0.2',
+            'name': 'ns-squid-haproxy',
+            'vendor': 'eu.5gtango'
+        },
+       'id': '275cc82e-ca8d-4b6e-95cb-02bc9555b195',
+       'ingresses': '[]',
+       'status': 'NEW',
+       'egresses': '[]',
+       'request_type': 'CREATE_SERVICE',
+       'name': 'NSI_Example_MYNS_1-squid-haProxy-1',
+       'updated_at': '2018-09-25T12:56:26.754Z',
+       'customer_uuid': None,
+       'error': None,
+       'instance_uuid': None,
+       'blacklist': '[]',
+       'sla_id': None
+     }
 
 The slice-mngr takes the "id" value and keeps it temporarily inside the "servInstanceId" field withih the right service details of the [NetSlice Instantiation](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Instance-API-description):
 
