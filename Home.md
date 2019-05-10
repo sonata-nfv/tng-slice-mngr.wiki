@@ -7,7 +7,7 @@ The Slice Manager has two objects to deal with; firstly, the Network Slice Templ
 ## About the Network Slice Manager...
 This component is part of the SONATA Service Platform as the following figure shows:
 
-
+![SONATA SP Architecture](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/SP_architecture.png)
 
 ### Intra-communication with the other SONATA modules
 This component is an internal module of SONATA, in order to offer its features goes through the central SONATA module, the Gatekeeper. To understand how the communication between this two components work when a network slice is instantiated, please reffer to the "[Asynchronous Communication with the GTK](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Asynchronization-communication-with-the-Gatekeeper-(GTK))" page.
