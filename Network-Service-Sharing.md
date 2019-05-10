@@ -2,4 +2,4 @@ Even though one of the properties of the Network Slices is the isolation between
 
 The following figure shows two different Network Slice Instances (NSIs), each one of them is based on a different NSTd but both of them have a common NS (marked in orange).
 
-[Shared network Slice]
+![Shared network Slice](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/shared_slice.PNG)
