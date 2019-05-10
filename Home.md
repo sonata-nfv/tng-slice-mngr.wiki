@@ -22,4 +22,4 @@ This component allows you to work with an emulator of the SP (no SP is necessary
 Go to the "[How to use this component](https://github.com/sonata-nfv/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
 
 ## Intra-communication with the other SONATA modules
-This component is an internal module of SONATA, in order to offer its features goes through the central SONATA module, the Gatekeeper. To understand how the communication between this two components work when a network slice is instantiated, please reffer to the "[Asynchronous Communication](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Asynchronization-communication-with-the-Gatekeeper-(GTK))"
+This component is an internal module of SONATA, in order to offer its features goes through the central SONATA module, the Gatekeeper. To understand how the communication between this two components work when a network slice is instantiated, please reffer to the "[Asynchronous Communication with the GTK](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Asynchronization-communication-with-the-Gatekeeper-(GTK))" page.
