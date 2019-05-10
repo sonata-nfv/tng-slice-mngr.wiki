@@ -1,7 +1,8 @@
-# POST Events Design
+## how does the Network Slice manager know which Network Service has to update?
+To keep control of which one of the multiple services belonging to the diferent network slices there might exist, the Network Slice manager uses the "request ID" as a reference.
 
-## Basic idea...
-To keep control of the service_requests and to which slice_instantiations do they belong, the idea is to use the request ID as a reference. So, when a service instantiation is done and the GK responses the following json:
+## Which is the procedure?
+when a service instantiation is requested to the Gatekeeper, this generates the request object and answers back with its information like the following json:
 
      {
        'callback': '',
@@ -21,20 +22,31 @@ To keep control of the service_requests and to which slice_instantiations do the
        'updated_at': '2018-09-25T12:56:26.754Z',
        'customer_uuid': None,
        'error': None,
-       'instance_uuid': None,
+       'instance_uuid': '',
        'blacklist': '[]',
        'sla_id': None
      }
 
-The slice-mngr takes the "id" value and keeps it temporarily inside the "servInstanceId" field withih the right service details of the [NetSlice Instantiation](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Instance-API-description):
-
+For each Network Service request, the slice-mngr takes the "id" value and keeps it temporarily inside the "servInstanceId" field of each service:
       ...
-      "netServInstance_Uuid": [
+      "nsr-list": [
        {
-         "servId": "4c7d854f-a0a1-451a-b31d-8447b4fd4fbc",
-         "servInstanceId": "id_value",
-         "servName": "ns-squid-haproxy",
-         "workingStatus": "INSTANTIATING"
+         "nsrName": "Service_1",
+         "nsrId": "",
+         "subnet-nsdId-ref": "4c7d854f-a0a1-451a-b31d-8447b4fd4fbc",
+         "subnet-ref": "ns-squid-haproxy",
+         "sla-name": "",
+         "sla-ref": "",
+         "working-status": "INSTANTIATING",
+         **"requestId": "275cc82e-ca8d-4b6e-95cb-02bc9555b195"**,
+         "vimAccountId:"",
+         "isshared": True,
+         "isinstantiated": False,
+         "vld": [
+           {"vld-ref": "mgmt"},
+           {"vld-ref": "input"},
+           {"vld-ref": "output"}
+         ]
        }
       ],
       ...
