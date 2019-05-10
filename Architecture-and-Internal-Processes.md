@@ -30,13 +30,13 @@ The SM is the service platform new component, responsible to manage the life cyc
 ![NetSlice Template Creation](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/NST_creation.JPG)
 
 ### Internal Process (II): Create Network Slice Instantiation
+*NOTE*: This page describes this procedure in a simple way. For more detailed information, go to the [Detailed Instantiation Flow](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Detailed-Network-Slice-Instantiation-Flow) webpage.
+
 Once a Network Slice Template (NST) is on-boarded, multiple Network Slice Instances (NSI) can be created using this template. The Network Slice instantiation triggers the instantiation of the list of NSs defined in the NST, which are used as building blocks to compose the NSI. The multiple NSs may need to be combined to form a meaningful network/service.
 
 OSS is the entity that usually triggers the Network Slice instantiation, although it may also be triggered automatically (autonomous behaviour). The NSI creation workflow is depicted in the next figure.
 
 ![NetSlice Instantiation Creation](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/NSI_creation.JPG)
-
-For further detailed information abou this last procedure, please clock got to the [Detailed Instantiation Flow](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Detailed-Network-Slice-Instantiation-Flow) webpage.
 
 
 #### References
