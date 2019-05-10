@@ -36,7 +36,7 @@ OSS is the entity that usually triggers the Network Slice instantiation, althoug
 
 ![NetSlice Instantiation Creation](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/NSI_creation.JPG)
 
-For further detailed information abou this last procedure, please clock on this [link](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Slice-Instantiation-(Detailed-description).
+For further detailed information abou this last procedure, please clock got to the [Detailed Instantiation Flow](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Detailed-Network-Slice-Instantiation-Flow) webpage.
 
 
 #### References
