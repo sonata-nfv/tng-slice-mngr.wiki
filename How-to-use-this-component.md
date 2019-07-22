@@ -4,7 +4,7 @@ This page describes the processes to create, get and remove a Network Slice Temp
 *Pay attention to the uuids of the json_responses presented and the curls done right after to see the realtionship between all the objects created.
 
 ### **Step 0: Define your NST**
-Using any JSON IDE, write your Network Slice Template descriptor; fill in the NST information, add the Network Services information (check the services are uploaded in your SP) to be used and finally, define the VLDs to link the previous NSs among them. Check the following json example:
+Using any JSON IDE, write your Network Slice Template descriptor as it is a simple yaml or json (example) file. Fill in the NST information, add the Network Services information (**check the services are uploaded in your SP with the right name/vendor/version**) to be used and finally, define the VLDs to link the previous NSs among them. Check the following json example:
 
       {
        "name": "NST_3_Example1",
@@ -95,7 +95,7 @@ Using any JSON IDE, write your Network Slice Template descriptor; fill in the NS
        ]
       }
 
-Before writing your NST, be sure to udnerstand how the vld make reference to the different Network Services composing the NST.
+Before writing your NST, be sure to understand how the vld make reference to the different Network Services composing the NST.
 
 
 ### **Step 1: Create and ask for a Network Slice Template**
