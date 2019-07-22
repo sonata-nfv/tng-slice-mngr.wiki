@@ -26,7 +26,7 @@ To understand better how this component work, check the different API options fo
 
 This component allows you to work with an emulator of the SP (no SP is necessary) or integrated with the rest of the SP modules. Please reffer to the "[About-the-work-modes...](https://github.com/rvilalta/tng-slice-mngr/wiki/About-the-work-modes...)" page for further information.
 
-**NOTE:** Sorry for the unconvenience but currently, is not updated to work with the current features. It will be done in a near future...
+**NOTE:** Sorry for the unconvenience but currently, this is not updated and it will not work with the current features. This udpated will be done in a near future...
 
 ## Using the Network Slice Manager
 
