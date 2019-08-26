@@ -1,8 +1,5 @@
 This page describes the processes to create, get and remove a Network Slice Template (NST) and also to create/instantiate, get, terminate and delete a Network Slice Instance (NSI) based on the previous NST.
 
-**AUTHOR'S NOTE**
-*Pay attention to the uuids of the json_responses presented and the curls done right after to see the realtionship between all the objects created.
-
 ### **Step 0: Create a Network Slice Template**
 You can write your Network Slice Template descriptor using either yaml or json. Fill in the NST information by adding the Network Services (NSs) information (**check the services are uploaded in your SP with the right name/vendor/version**) to be used and finally, define the Virtual Link Descriptors (VLDs) to link the previous NSs among them.
 
@@ -18,52 +15,50 @@ For a better understanding of all the rpesented information, there are two examp
 
 From here on, you can either try the previous examples or try to reate new NSTs using your own Network Service Descriptors (remember to upload them before the NST).
 
+**AUTHOR'S NOTE**
+*The following steps use the second example presented rpeviously.
+*Another important point, in the following commands you must substitute <SP_URL> for you own url where the SP is located (i.e. http://localhost).
+* The following steps use the tng-cli component, use "tng-cli -h" to learn about the possible options.
 
-### **Step 1: Create and ask for a Network Slice Template**
+### **Step 1: Upload the NST to the SONATA Service Platform**
 Once the NST is ready, let's create a NetSlice Template by simply using the following command:
 
-      tng-cli
+      tng-cli -u <SP_URL> slice -c ./NST_examples/3subnets_nst.json
 
-To check if the previous NST has been created, use one of the following commands:
+To check if the previous NST is uplaoded, use one of the following commands:
 * To GET ALL existing NSTs
 
-      tng-cli
+      tng-cli -u <SP_URL> slice --template
 
+For more details of each NST, use this other command:
 * To GET a SINGLE NST
 
-      tng-cli
+      tng-cli -u <SP_URL> slice --template -g <nst_uuid>
 
-### **Step 2: Check the NST is created and create a NSI**
+### **Step 2: Instantiating a NST and creating a Network Slice Instance (NSI)**
 To create a NSI based on the previous NST, use the following command:
 
-      tng-cli
-
-For example, if the uuid of the created NST woudl be e7ccef1b-a4eb-4437-9aad-3170eeebf43f, the command to use would be:
-      tng-cli
+      tng-cli -u <SP_URL> slice -i <nst_uuid> -n <nsi_name> -d <nsi_description>
 
 ### **Step 3: Check if the NSI is deployed or not**
 To check if the previous NSI has been created, use one of the following commands:
 * To GET ALL existing NSIs
 
-      tng-cli
+      tng-cli -u <SP_URL> slice --instance
 
+For more details of each NSI, use this other command:
 * To GET a SINGLE NSI
 
-      tng-cli
+      tng-cli -u <SP_URL> slice --instance -g <nsi_uuid>
 
 ### **Step 4: Terminate a Network Slice Instantiation**
 Similar to the command to instantiate, to terminate a NSI, simply look for its uuid value and use the following command:
 
-      tng-cli
+      tng-cli -u <SP_URL> slice -t <nsi_uuid>
 
 Use step 3 commands to check its status becomes "TERMINATED".
 
-### **Step 5: Remove NSI object from the database**
-In case a NSI has to be compeltely removed, use this command:
+### **Step 5: Remove a NST object from the database**
+To fully remove a NST object, use the following command (make sure all its related NSIs are removed or this action will not be carreid on):
 
-      tng-cli
-
-### **Step 6: Remove a NST object from the database**
-To fully remove a NST object, use the following command:
-
-      tng-cli
+      tng-cli -u <SP_URL> slice -r <nst_uuid>
