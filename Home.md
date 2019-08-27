@@ -33,3 +33,5 @@ This component allows you to work with an emulator of the SP (no SP is necessary
 ## Using the Network Slice Manager
 
 Go to the "[How to use this component](https://github.com/sonata-nfv/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
+
+Moreover, check the examples described in the [Network Slice Examples](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Slice-Examples) page which were used while developing and integrating this component into the SONATA SP.
