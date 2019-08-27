@@ -3,7 +3,7 @@ This page tries to describe with more details the instantiation procedure by che
 * Network Services Placement
 * Network Slice Networks Creation
 * Network Slice Services Deployment
-* WIM Enforcement
+* WIM Enforcement (ONLY if the network slice isntantiation is splitted among multiple VIMs)
 * Network Slice Notification
 
 ![Instantiation procedure](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/slice_instantiation.png)
