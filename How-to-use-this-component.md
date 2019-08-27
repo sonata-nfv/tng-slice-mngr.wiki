@@ -1,15 +1,40 @@
-This page shows the processes to create, get and remove a Network Slice Template (NST) and to instantiate, get, terminate and delete Network Slice Instance (NSI) based on the previous NST. The following guide uses the [tng-cli](https://github.com/sonata-nfv/tng-cli) component (commands) as it is less intuitive than the [tng-portal](https://github.com/sonata-nfv/tng-portal) component (the GUI created for the SONATA SP).
+## Introduction
+This page shows the processes to create, get and remove a Network Slice Template (NST) and to instantiate, get, terminate and delete Network Slice Instance (NSI) based on the previous NST.
 
+## Tools to work with...
+There are two possible ways to "play" with network Slices within SONATA SP:
+* A command client: [tng-cli](https://github.com/sonata-nfv/tng-cli) component.
+* A GUI: [tng-portal](https://github.com/sonata-nfv/tng-portal) component.
+
+The following guide is done with the tng-cli component as it is less intuitive than the GUI. But both options are available to work with.
+Before starting any action, you can get familiar with the network slice actions within the client by typing: **tng-cli slice -h**. The output will be the following:
+
+    usage: tng-cli slice [-h] [--template] [--instance] [-g UUID]
+                         [-r TEMPLATE UUID] [-t INSTANCE UUID] [-c SLICE TEMPLATE]
+                         [-i TEMPLATE UUID] [-n SLICE INSTANCE NAME]
+                         [-d SLICE INSTANCE NAME]
+    optional arguments:
+      -h, --help            show this help message and exit
+      --template            List the available slice templates
+      --instance            List the available slice instances
+      -g UUID, --get UUID   Use with --template or --instance. Returns single template or instance
+      -r TEMPLATE UUID, --remove TEMPLATE UUID   Remove slice template
+      -t INSTANCE UUID, --terminate INSTANCE UUID   Terminate slice instance
+      -c SLICE TEMPLATE, --create SLICE TEMPLATE    Create a new slice template from file
+      -i TEMPLATE UUID, --instantiate TEMPLATE UUID   Instantiate a new slice instance
+      -n SLICE INSTANCE NAME, --name SLICE INSTANCE NAME   Only with --instantiate. Define the name for the slice instance.
+      -d SLICE INSTANCE NAME, --description SLICE INSTANCE NAME   Only with --instantiate. Define the description for the slice instance.
+
+## Network Slice Guide
 ### **Step 0: Create a Network Slice Template**
 You can write your Network Slice Template descriptor using either yaml or json. Fill in the NST information by adding the Network Services (NSs) information to be used and finally, define the Virtual Link Descriptors (VLDs) to link the previous NSs among them. Before creating the NST, check that the NSs to be used are uploaded and available in your SP with the right name/vendor/version.
 
 The NST structure developed for the 5GTango project is divided in **3 sections**:
-1. Network Slice Template Information: name, version, author and ohter necessary information to manage these objects.
-1. List of Network Services composing the NST: make sure that any NS within this list is available in the SONATA SP you are going to use. In this section you can define some characteristics; **"is-shared"** allows the NS to be [shared](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Service-Sharing) with other NSTs using that same NS , **"sla-name" / "sla-ref"** allow to assign an existing sla to each NS (please see the [SLA manager](https://github.com/sonata-nfv/tng-sla-mgmt/wiki) information for more information).
-1. List of links to interconnect the previous NSs: you are free to interconnect them however you need and always based on the number of connections points that each NS has. Here you can define if the VL is a management linke ("mgmt-network"), the type to of network to create within the VIM ("type" = E-LAN, E-Line and E-TREE).
+1. **Network Slice Template Information:** name, version, author and ohter necessary information to manage these objects.
+1. **List of Network Services composing the NST:** make sure that any NS within this list is available in the SONATA SP you are going to use. In this section you can define some characteristics; **"is-shared"** allows the NS to be [shared](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Service-Sharing) with other NSTs using that same NS , **"sla-name" / "sla-ref"** allow to assign an existing sla to each NS (please see the [SLA manager](https://github.com/sonata-nfv/tng-sla-mgmt/wiki) information for more information).
+1. **List of links to interconnect the previous NSs:** you are free to interconnect them however you need and always based on the number of connections points that each NS has. Here you can define if the VL is a management linke ("mgmt-network"), the type to of network to create within the VIM ("type" = E-LAN, E-Line and E-TREE).
 
-For a better understanding of all the presented information, reffer to the following page:
-
+For a better understanding of all the presented information, reffer to the following [examples](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Slice-Examples).
 
 ### **Step 1: Upload the NST to the SONATA Service Platform**
 Once the NST is ready, let's create a NetSlice Template by simply using the following command:
