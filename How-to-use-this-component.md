@@ -3,8 +3,8 @@ This page shows the processes to create, get and remove a Network Slice Template
 
 # Tools to work with...
 There are two possible ways to "play" with network Slices within SONATA SP:
-* A command client: [tng-cli](https://github.com/sonata-nfv/tng-cli) component.
-* A GUI: [tng-portal](https://github.com/sonata-nfv/tng-portal) component.
+* Command client: [tng-cli](https://github.com/sonata-nfv/tng-cli) component.
+* Graphic User Interface (GUI): [tng-portal](https://github.com/sonata-nfv/tng-portal) component.
 
 The following guide is done with the tng-cli component as it is less intuitive than the GUI. But both options are available to work with.
 Before starting any action, you can get familiar with the network slice actions within the client by typing: **tng-cli slice -h**. The output will be the following:
