@@ -22,14 +22,6 @@ To understand better how this component work, check the different API options fo
 * [NetSlice Template API](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Template-API-description)
 * [NetSlice Instance API](https://github.com/sonata-nfv/tng-slice-mngr/wiki/NetSlice-Instance-API-description)
 
-
-
-## Component Usage Modes
-
-This component allows you to work with an emulator of the SP (no SP is necessary) or integrated with the rest of the SP modules. Please reffer to the "[About-the-work-modes...](https://github.com/rvilalta/tng-slice-mngr/wiki/About-the-work-modes...)" page for further information.
-
-**NOTE:** Sorry for the unconvenience but currently, this is not updated and it will not work with the current features. This udpated will be done in a near future...
-
 ## Using the Network Slice Manager
 
 Go to the "[How to use this component](https://github.com/sonata-nfv/tng-slice-mngr/wiki/How-to-use-this-component)" page to learn how to use and "play" with the possible commands of this component.
