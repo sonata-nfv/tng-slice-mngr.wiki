@@ -1,7 +1,7 @@
-## Introduction
+# Introduction
 This page shows the processes to create, get and remove a Network Slice Template (NST) and to instantiate, get, terminate and delete Network Slice Instance (NSI) based on the previous NST.
 
-## Tools to work with...
+# Tools to work with...
 There are two possible ways to "play" with network Slices within SONATA SP:
 * A command client: [tng-cli](https://github.com/sonata-nfv/tng-cli) component.
 * A GUI: [tng-portal](https://github.com/sonata-nfv/tng-portal) component.
@@ -25,8 +25,8 @@ Before starting any action, you can get familiar with the network slice actions 
       -n SLICE INSTANCE NAME, --name SLICE INSTANCE NAME   Only with --instantiate. Define the name for the slice instance.
       -d SLICE INSTANCE NAME, --description SLICE INSTANCE NAME   Only with --instantiate. Define the description for the slice instance.
 
-## Network Slice Guide
-### **Step 0: Create a Network Slice Template**
+# Network Slice Guide
+## Create a Network Slice Template
 You can write your Network Slice Template descriptor using either yaml or json. Fill in the NST information by adding the Network Services (NSs) information to be used and finally, define the Virtual Link Descriptors (VLDs) to link the previous NSs among them. Before creating the NST, check that the NSs to be used are uploaded and available in your SP with the right name/vendor/version.
 
 The NST structure developed for the 5GTango project is divided in **3 sections**:
@@ -36,6 +36,7 @@ The NST structure developed for the 5GTango project is divided in **3 sections**
 
 For a better understanding of all the presented information, reffer to the following [examples](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Slice-Examples).
 
+## Use your Network Slice Template
 ### **Step 1: Upload the NST to the SONATA Service Platform**
 Once the NST is ready, let's create a NetSlice Template by simply using the following command:
 
@@ -66,6 +67,8 @@ For more details of each NSI, use this other command:
 * To GET a SINGLE NSI
 
       tng-cli -u <SP_URL> slice --instance -g <nsi_uuid>
+
+Another way to check that everything is well instantiated is by using the services you are trying. Once you are done using them, just proceed to the following steps in order to terminate the slice and other actions.
 
 ### **Step 4: Terminate a Network Slice Instantiation**
 Similar to the command to instantiate, to terminate a NSI, simply look for its uuid value and use the following command:
