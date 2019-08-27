@@ -18,7 +18,8 @@ This page contains some examples used during the development of the Network Slic
 
 **Procedure:** Upload and instantiate one time the previous NST file.
 
-**Result:** Here you can see one slice instantiation which mean a set of 9 VNFs (3 per NS) linked among them. If you acces into the VIM and look for the networks (VLDs within the NST), there will be more than just five links due to the internal connections inside the NSs to interconnect the VNFs composing the NSs.  
+**Result:** Here you can see one slice instantiation which mean a set of 9 VNFs (3 per NS) linked among them. If you acces into the VIM and look for the networks (VLDs within the NST), there will be more than just five links due to the internal connections inside the NSs to interconnect the VNFs composing the NSs.
+![Composed_slice](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/3subnets_example.PNG)
 
 ## Sharing NSs
 **Concept to show:** [Sharing NSs](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Network-Service-Sharing) among multiple Network Slices.
@@ -28,6 +29,7 @@ This page contains some examples used during the development of the Network Slic
 **Procedure:** Upload and instantiate twice the previous NST one time after the other.
 
 **Result:** Here you can see how instead of having 18 VNFs (9 per each slice), there should be only 15VNFs because one of the 3 NSs composing the NST is shared and so, not instantiated when the second slice is requested.
+![Shared_NS_Example](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/shared_example.PNG)
 
 ## SLA and endpoints assigned to a NS
 **Concepts to show (they are independent one from each other):**
