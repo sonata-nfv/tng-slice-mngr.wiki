@@ -34,7 +34,7 @@ This page contains some examples used during the development of the Network Slic
 ## SLA and endpoints assigned to a NS
 **Concepts to show (they are independent one from each other):**
 1. It is possible to define a specific endpoint to assign to the NS in order to be used for a specific service like a public IP address where users might connect to get a Service. Further information in [tng-sp-ia-wtapi](https://github.com/sonata-nfv/tng-sp-ia-wtapi).
-1. In order to give an initial idea of a Quality of Service at the Network Slice level, we allowd the developer of the NST to assign SLA (further information in [tng-sla-mgmt](https://github.com/sonata-nfv/tng-sla-mgmt)) which must be available in the SONATA SP.
+1. In order to give an initial idea of a Quality of Service at the Network Slice level, it is possible to assign an SLA (must be previously created in SONATA SP). This can be assigned manually when the NST is created (copy the uuid of the sSLA from portal and paste it into the selected nsr, copying the uuid/name to the "sla-ref"/"sla-name" keys). Further information on SLAs, check the [tng-sla-mgmt](https://github.com/sonata-nfv/tng-sla-mgmt) webpage.
 
 **NST Description:** Composed by only one NS with an SLA and endpoints assigned, there are no VLDs (not necessary) or any other section to configure. You can use any of the following NST files:
 * [comm_pilot_GOLD_nst.json](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/NST_examples/comm_pilot_GOLD_nst.json)
@@ -44,4 +44,4 @@ This page contains some examples used during the development of the Network Slic
 
 **Procedure:** Upload and instantiate one time the previous NST one time after the other.
 
-**Result:** Here you will see a simple slice with one single NS but the assigned IP address should be the one defined within the NST. Please change the uuid of the "location" fields with the right one. For further information check the 
+**Result:** Here you will see a simple slice with one single NS but the assigned IP address should be the one defined within the NST. Please change the uuid of the "location" fields with the right one.
