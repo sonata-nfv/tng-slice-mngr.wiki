@@ -81,3 +81,6 @@ Use step 3 commands to check its status becomes "TERMINATED".
 To fully remove a NST object, use the following command (make sure all its related NSIs are removed or this action will not be carreid on):
 
       tng-cli -u <SP_URL> slice -r <nst_uuid>
+
+
+**INFORMATION:** tng-cli tool is not able to pass instantiation parameters into a NSI, in order to pass them please use the PORTAL
