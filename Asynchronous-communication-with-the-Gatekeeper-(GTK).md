@@ -7,26 +7,26 @@ To keep control of which one of the multiple services belonging to the diferent 
 when a service instantiation is requested to the Gatekeeper, this generates the request object and answers back with its information like the following json:
 
      {
-       'callback': '',
-       'created_at': '2018-09-25T12:56:26.754Z',
-       'service': {
-            'uuid': '4c7d854f-a0a1-451a-b31d-8447b4fd4fbc',
-            'version': '0.2',
-            'name': 'ns-squid-haproxy',
-            'vendor': 'eu.5gtango'
-        },
-       'id': '275cc82e-ca8d-4b6e-95cb-02bc9555b195',
-       'ingresses': '[]',
-       'status': 'NEW',
-       'egresses': '[]',
-       'request_type': 'CREATE_SERVICE',
-       'name': 'NSI_Example_MYNS_1-squid-haProxy-1',
-       'updated_at': '2018-09-25T12:56:26.754Z',
-       'customer_uuid': None,
-       'error': None,
-       'instance_uuid': '',
-       'blacklist': '[]',
-       'sla_id': None
+      'params': [],
+      'egresses': [],
+      'callback': 'http://tng-slice-mngr:5998/api/nsilcm/v1/nsi/4421aa90-8144-4fb3-a49f-53931e398198/instantiation-change',
+      'mapping': {
+         'network_functions': [
+           {
+             'vim_id': '6551ac6c-31e6-4c49-8906-b0971122f3a3',
+             'vnf_id': 'vnf-A'
+           },
+           {
+             'vim_id': '6551ac6c-31e6-4c49-8906-b0971122f3a3',
+             'vnf_id': 'vnf-B'
+           }
+          ],
+         'virtual_links': []
+       },
+      'service_uuid': 'ec87a0f1-9c1e-4735-9a86-3c22aca9ab66',
+      'ingresses': [],
+      'name': 'slice_-pilot-subnet-1',
+      'sla_id': '5dc9aec0-1b97-41fe-8415-5e0bc6409037'
      }
 
 For each Network Service request, the slice-mngr takes the "id" value and keeps it inside the "requestId" field of each service:
@@ -34,10 +34,10 @@ For each Network Service request, the slice-mngr takes the "id" value and keeps 
       ...
       "nsr-list": [
        {
-         "nsrName": "Service_1",
+         "nsrName": "slice_pilot-subnet-1",
          "nsrId": "",
          "subnet-nsdId-ref": "4c7d854f-a0a1-451a-b31d-8447b4fd4fbc",
-         "subnet-ref": "ns-squid-haproxy",
+         "subnet-ref": "ns-pilot",
          "sla-name": "",
          "sla-ref": "",
          "working-status": "INSTANTIATING",
@@ -62,7 +62,7 @@ When the Gk has an update regarding one request, calls the slice-mngr throught a
        'service': {
             'uuid': '4c7d854f-a0a1-451a-b31d-8447b4fd4fbc',
             'version': '0.2',
-            'name': 'ns-squid-haproxy',
+            'name': 'ns-pilot',
             'vendor': 'eu.5gtango'
         },
        'id': '275cc82e-ca8d-4b6e-95cb-02bc9555b195',
@@ -70,7 +70,7 @@ When the Gk has an update regarding one request, calls the slice-mngr throught a
        'status': 'READY',
        'egresses': '[]',
        'request_type': 'CREATE_SERVICE',
-       'name': 'NSI_Example_MYNS_1-squid-haProxy-1',
+       'name': 'slice_pilot-subnet-1',
        'updated_at': '2018-09-25T12:56:26.754Z',
        'customer_uuid': None,
        'error': None,
@@ -84,10 +84,10 @@ The value in the instance_uuid field is the one the slice-mngr must keep to have
       ...
       "nsr-list": [
        {
-         "nsrName": "Service_1",
+         "nsrName": "slice_pilot-subnet-1",
          "nsrId": "50cf498c-d132-4800-98de-b6c4d8604596",
          "subnet-nsdId-ref": "4c7d854f-a0a1-451a-b31d-8447b4fd4fbc",
-         "subnet-ref": "ns-squid-haproxy",
+         "subnet-ref": "ns-pilot",
          "sla-name": "",
          "sla-ref": "",
          "working-status": "INSTANTIATED",
