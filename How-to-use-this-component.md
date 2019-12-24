@@ -83,4 +83,4 @@ To fully remove a NST object, use the following command (make sure all its relat
       tng-cli -u <SP_URL> slice -r <nst_uuid>
 
 
-**INFORMATION:** tng-cli tool is not able to pass instantiation parameters (assign VIM to each NS, SLA or infgress values) into a NSI, in order to pass them please use the PORTAL
+**INFORMATION:** tng-cli tool is not able to pass instantiation parameters (assign VIM to each NS, SLA or ingress values) into a NSI, in order to pass them please use the PORTAL
