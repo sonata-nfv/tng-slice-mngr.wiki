@@ -14,7 +14,7 @@ The Slice Manager has two objects to deal with; firstly, the Network Slice Templ
 
 ![SONATA SP Architecture](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/SP_architecture.png)
 
-Since SONATA 5.1 release, it is possible to give instantiation parameters to the Network Slice Instance to be deployed. Unfortunetly, it can only be used through the GUI as the tng-cli tool needs to be updated. Click [here](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Use-of-Instantiation-Parameters) to know how the instantiation parameters work.
+Since **SONATA 5.1** release, it is possible to give instantiation parameters to the Network Slice Instance to be deployed. Unfortunetly, it can only be used through the GUI as the tng-cli tool needs to be updated. Click [here](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Use-of-Instantiation-Parameters) to know how the instantiation parameters work and which features do they allow.
 
 ### Internal Network Slice Manager Architecture
 Regarding the architecture of the Network Slice manager, please reffe to to the [Architecture and Internal Processes](https://github.com/sonata-nfv/tng-slice-mngr/wiki/Architecture-and-Internal-Processes) page for further information about this component.
