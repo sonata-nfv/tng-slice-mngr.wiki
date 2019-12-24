@@ -17,8 +17,10 @@ Since SONATA 5.1, the network Slice Manager gives the oportunity to define some 
 
 The new pop-up has mutliple options:
    * Endpoint (ingress or egress) assignation &rarr;
+If no endpoint is available, this option doesn't appear.
 ![Third NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_3.PNG)
    * SLA assignation &rarr;
+If no SLA is available, this option doesn't appear.
 ![Fourth NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_4.PNG)
    * VIM assignation &rarr;
 ![Fifth NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_5.PNG)
