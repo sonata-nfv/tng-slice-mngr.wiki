@@ -10,12 +10,20 @@ Since SONATA 5.1, the network Slice Manager gives the oportunity to define some 
 ## GUI example
 1. When clicking to instantiate a NST, a pop-up like will appear with some information of the NST you are trying to instantiate.
 
+![First NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_1.PNG)
+
 1. Click **Next** to see the next pop-up in which the instantiation parameters are available:
+![Second NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_2.PNG)
 
 The new pop-up has mutliple options:
    * Endpoint (ingress or egress) assignation &rarr;
+![Third NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_3.PNG)
    * SLA assignation &rarr;
+![Fourth NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_4.PNG)
    * VIM assignation &rarr;
+![Fifth NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_5.PNG)
    * Individual NS instantiation parameters &rarr;
+![Sixth NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_6.PNG)
 
 1. Once you have clicked **Next** and done each NS within the Network Slice, then the last pop-up will appear in which you define the name and a description for the new Network Slice Instance.
+![Seventh NSI pop-up](https://github.com/sonata-nfv/tng-slice-mngr/blob/master/doc/images/Instant_Params_7.PNG)
