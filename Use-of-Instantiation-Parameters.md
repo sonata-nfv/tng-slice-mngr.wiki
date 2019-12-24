@@ -1,1 +1,21 @@
-blabla
+## Which Instantiaton Parameters do exist??
+Since SONATA 5.1, the network Slice Manager gives the oportunity to define some characteristics of each NS within the Network Slice. These are:
+- in which VIM each NS will deploy
+- give and endpoint to each NS
+- assign an SLA depending on the needs
+- define key/value pairs to be passed as individual instantiaton parameters to each NS within the slice.
+
+**INFORMATION:** Be carefull with the last two options, if the NS is shared, the Network Slice Manager will use the already created shared NS when Network Slice Templates with the service are requested to be instantiated.
+
+## GUI example
+1. When clicking to instantiate a NST, a pop-up like will appear with some information of the NST you are trying to instantiate.
+
+1. Click **Next** to see the next pop-up in which the instantiation parameters are available:
+
+The new pop-up has mutliple options:
+   * Endpoint (ingress or egress) assignation &rarr;
+   * SLA assignation &rarr;
+   * VIM assignation &rarr;
+   * Individual NS instantiation parameters &rarr;
+
+1. Once you have clicked **Next** and done each NS within the Network Slice, then the last pop-up will appear in which you define the name and a description for the new Network Slice Instance.
